@@ -296,8 +296,8 @@ pub fn save_path(source: &Path, animated: bool, stamp: &str) -> PathBuf {
     candidate
 }
 
-pub fn local_stamp(time: chrono::DateTime<chrono::Local>) -> String {
-    time.format("%y-%m-%d %H.%M.%S").to_string()
+pub fn local_stamp(time: jiff::civil::DateTime) -> String {
+    time.strftime("%y-%m-%d %H.%M.%S").to_string()
 }
 
 pub fn save_document(document: &ImageDocument, stamp: &str) -> Result<PathBuf, DocError> {
@@ -1096,6 +1096,12 @@ mod tests {
         assert_eq!(oversized.len(), 1);
         assert_eq!(ANIMATION_LIMIT, 256 * 1024 * 1024);
         assert!(frame_bytes(&frames) < ANIMATION_LIMIT);
+    }
+
+    #[test]
+    fn local_stamp_pads_each_civil_field() {
+        let time = jiff::civil::date(2026, 1, 2).at(3, 4, 5, 0);
+        assert_eq!(local_stamp(time), "26-01-02 03.04.05");
     }
 
     #[test]

@@ -63,7 +63,7 @@ pub fn run(mut state: Signal<AppState>, window: DesktopContext, effect: Effect) 
         }
         Effect::Save { ticket } => {
             let image = state.read().image().cloned();
-            let stamp = document::local_stamp(chrono::Local::now());
+            let stamp = document::local_stamp(jiff::ZonedDateTime::now().datetime());
             wake::spawn_blocking(move || {
                 let result = match image {
                     Some(image) => document::save_document(&image, &stamp)
